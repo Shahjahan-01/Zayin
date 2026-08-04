@@ -1,0 +1,368 @@
+/* ==========================================================================
+   ZenPulse Dashboard - Dark Glassmorphism CSS Design System
+   ========================================================================== */
+
+:root {
+    --bg-dark: #0f172a;
+    --card-bg: rgba(30, 41, 59, 0.75);
+    --card-border: rgba(255, 255, 255, 0.12);
+    --text-primary: #ffffff;
+    --text-secondary: #cbd5e1; /* Brighter slate for high contrast */
+    --text-subtle: #94a3b8;
+    
+    --accent-purple: #a855f7;
+    --accent-indigo: #818cf8;
+    --accent-cyan: #22d3ee;
+    --accent-pink: #f472b6;
+    --accent-emerald: #34d399;
+    --accent-amber: #fbbf24;
+
+    --font-main: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--text-primary);
+    font-family: var(--font-main);
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* Override Bootstrap text-muted for brighter readability */
+.text-muted {
+    color: #cbd5e1 !important; /* Higher contrast light slate */
+}
+
+/* Background Glowing Blobs */
+.glow-blob {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(90px);
+    z-index: -1;
+    opacity: 0.35;
+    pointer-events: none;
+    animation: blobFloat 12s ease-in-out infinite alternate;
+}
+
+.blob-1 {
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, var(--accent-purple), var(--accent-indigo));
+    top: -100px;
+    left: -100px;
+}
+
+.blob-2 {
+    width: 450px;
+    height: 450px;
+    background: radial-gradient(circle, var(--accent-cyan), var(--accent-indigo));
+    bottom: -150px;
+    right: -100px;
+    animation-delay: -5s;
+}
+
+.blob-3 {
+    width: 300px;
+    height: 300px;
+    background: radial-gradient(circle, var(--accent-pink), var(--accent-purple));
+    top: 40%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    animation-delay: -8s;
+}
+
+@keyframes blobFloat {
+    0% { transform: translate(0, 0) scale(1); }
+    100% { transform: translate(40px, 60px) scale(1.1); }
+}
+
+/* Glassmorphism Card Utility */
+.glass-card {
+    background: var(--card-bg);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--card-border);
+    border-radius: 20px;
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.45);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.glass-card:hover {
+    border-color: rgba(255, 255, 255, 0.25);
+}
+
+.glass-pill {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 50px;
+    color: #38bdf8;
+}
+
+/* Typography & Gradient Accents */
+.text-gradient {
+    background: linear-gradient(135deg, var(--accent-cyan), var(--accent-purple));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.title-gradient {
+    background: linear-gradient(135deg, #ffffff 40%, var(--accent-indigo));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.text-accent {
+    color: var(--accent-purple);
+}
+
+.text-glow {
+    text-shadow: 0 0 12px rgba(56, 189, 248, 0.6);
+}
+
+/* Stats Cards */
+.stat-card {
+    padding: 1.2rem;
+}
+.stat-label {
+    font-size: 0.8rem;
+    color: #e2e8f0; /* Brighter label text */
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-weight: 600;
+}
+.stat-value {
+    font-weight: 700;
+    color: #ffffff;
+}
+
+/* Button Customization */
+.btn-accent {
+    background: linear-gradient(135deg, var(--accent-indigo), var(--accent-purple));
+    color: #ffffff;
+    border: none;
+    font-weight: 600;
+    box-shadow: 0 4px 14px rgba(129, 140, 248, 0.4);
+    transition: all 0.25s ease;
+}
+.btn-accent:hover {
+    box-shadow: 0 6px 20px rgba(129, 140, 248, 0.6);
+    transform: translateY(-2px);
+    color: #fff;
+}
+
+.btn-gradient {
+    background: linear-gradient(135deg, var(--accent-cyan), var(--accent-indigo));
+    color: white;
+    border: none;
+    box-shadow: 0 4px 15px rgba(34, 211, 238, 0.4);
+}
+.btn-gradient:hover {
+    box-shadow: 0 6px 22px rgba(34, 211, 238, 0.6);
+    color: white;
+    transform: scale(1.05);
+}
+
+.btn-glass {
+    background: rgba(255, 255, 255, 0.12);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+.btn-glass:hover {
+    background: rgba(255, 255, 255, 0.22);
+    color: #ffffff;
+}
+
+.icon-btn {
+    width: 52px;
+    height: 52px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Nav Pills Customization */
+#pomo-modes .nav-link {
+    color: #cbd5e1;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: all 0.2s ease;
+    font-weight: 500;
+}
+#pomo-modes .nav-link.active {
+    background: linear-gradient(135deg, var(--accent-purple), var(--accent-indigo));
+    color: white;
+    box-shadow: 0 4px 14px rgba(168, 85, 247, 0.4);
+}
+
+/* Circular Timer SVG */
+.timer-display-container {
+    width: 210px;
+    height: 210px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.timer-svg {
+    width: 100%;
+    height: 100%;
+    transform: rotate(-90deg);
+}
+
+.timer-circle-bg {
+    fill: none;
+    stroke: rgba(255, 255, 255, 0.12);
+    stroke-width: 10;
+}
+
+.timer-circle-progress {
+    fill: none;
+    stroke: var(--accent-purple);
+    stroke-width: 10;
+    stroke-linecap: round;
+    stroke-dasharray: 553;
+    stroke-dashoffset: 0;
+    transition: stroke-dashoffset 0.5s ease;
+}
+
+.timer-text {
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Habit Tracker List & Matrix */
+.habit-item {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    padding: 12px 16px;
+    transition: all 0.2s ease;
+}
+.habit-item:hover {
+    background: rgba(255, 255, 255, 0.12);
+}
+
+.habit-checkbox {
+    width: 24px;
+    height: 24px;
+    border-radius: 6px;
+    border: 2px solid var(--accent-emerald);
+    background: transparent;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+}
+.habit-checkbox.checked {
+    background: var(--accent-emerald);
+    color: white;
+    box-shadow: 0 0 10px rgba(52, 211, 153, 0.6);
+}
+
+.weekly-matrix-table th {
+    color: #cbd5e1 !important;
+    font-weight: 600;
+}
+
+.matrix-cell {
+    width: 28px;
+    height: 28px;
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.08);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8rem;
+    color: #cbd5e1;
+}
+.matrix-cell.done {
+    background: var(--accent-emerald);
+    color: white;
+    font-weight: bold;
+    box-shadow: 0 0 8px rgba(52, 211, 153, 0.5);
+}
+
+/* Task Planner Items */
+.task-item {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-left: 4px solid var(--accent-indigo);
+    border-radius: 10px;
+    padding: 12px 16px;
+    transition: all 0.2s ease;
+}
+.task-item.priority-high {
+    border-left-color: #f87171;
+}
+.task-item.priority-medium {
+    border-left-color: var(--accent-amber);
+}
+.task-item.priority-low {
+    border-left-color: var(--accent-emerald);
+}
+.task-item.completed {
+    opacity: 0.6;
+    text-decoration: line-through;
+}
+
+.btn-filter {
+    background: rgba(255, 255, 255, 0.08);
+    color: #cbd5e1;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    font-weight: 500;
+}
+.btn-filter.active {
+    background: var(--accent-indigo);
+    color: white;
+    border-color: var(--accent-indigo);
+    font-weight: 600;
+}
+
+/* Modals Custom Glassmorphism */
+.glass-modal {
+    background: rgba(15, 23, 42, 0.95);
+    backdrop-filter: blur(24px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 20px;
+    color: var(--text-primary);
+}
+
+.glass-input {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #ffffff;
+    border-radius: 10px;
+}
+.glass-input:focus {
+    background: rgba(255, 255, 255, 0.15);
+    border-color: var(--accent-indigo);
+    color: #ffffff;
+    box-shadow: 0 0 12px rgba(129, 140, 248, 0.4);
+}
+.glass-input option {
+    background: var(--bg-dark);
+    color: #ffffff;
+}
+
+/* Custom Scrollbars */
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0.2);
+}
+::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.25);
+    border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.4);
+}

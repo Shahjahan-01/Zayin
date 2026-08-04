@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zayin - Personal Productivity & Habit Tracker</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <!-- SweetAlert2 Dark Theme CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@sweetalert2/theme-dark@4/dark.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Background Glow Blobs -->
+    <div class="glow-blob blob-1"></div>
+    <div class="glow-blob blob-2"></div>
+    <div class="glow-blob blob-3"></div>
+
+    <div class="container py-4">
+        <!-- Top Navbar Header -->
+        <header class="glass-card mb-4 p-3 d-flex flex-wrap justify-content-between align-items-center gap-3">
+            <div class="d-flex align-items-center gap-3">
+                <div class="brand-logo">
+                    <i class="fa-solid fa-bolt-lightning text-gradient fs-3"></i>
+                </div>
+                <div>
+                    <h1 class="h4 mb-0 fw-bold title-gradient">Zayin</h1>
+                    <p class="small text-muted mb-0 fw-medium" id="current-date-display">Selasa, 4 Agustus 2026</p>
+                </div>
+            </div>
+            
+            <div class="d-flex align-items-center gap-3">
+                <div class="digital-clock glass-pill px-3 py-1 fw-bold fs-5 text-glow" id="digital-clock">00:00:00</div>
+                <button class="btn btn-outline-danger btn-sm rounded-pill" onclick="resetAllData()">
+                    <i class="fa-solid fa-rotate-right me-1"></i> Reset Data
+                </button>
+            </div>
+        </header>
+
+        <!-- Quick Summary Stats Grid -->
+        <div class="row g-3 mb-4">
+            <div class="col-6 col-md-3">
+                <div class="glass-card stat-card p-3">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <span class="stat-label">Selesai Hari Ini</span>
+                        <i class="fa-solid fa-circle-check text-success fs-5"></i>
+                    </div>
+                    <h3 class="stat-value mb-0" id="stat-tasks-done">0/0</h3>
+                    <small class="text-muted">Tugas Selesai</small>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="glass-card stat-card p-3">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <span class="stat-label">Habit Consistency</span>
+                        <i class="fa-solid fa-fire text-warning fs-5"></i>
+                    </div>
+                    <h3 class="stat-value mb-0" id="stat-habit-streak">0%</h3>
+                    <small class="text-muted">Pencapaian Hari Ini</small>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="glass-card stat-card p-3">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <span class="stat-label">Total Fokus</span>
+                        <i class="fa-solid fa-stopwatch text-info fs-5"></i>
+                    </div>
+                    <h3 class="stat-value mb-0" id="stat-focus-time">0 <span class="fs-6">menit</span></h3>
+                    <small class="text-muted">Waktu Sesi Pomodoro</small>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="glass-card stat-card p-3">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <span class="stat-label">Produktivitas</span>
+                        <i class="fa-solid fa-chart-line text-primary fs-5"></i>
+                    </div>
+                    <h3 class="stat-value mb-0" id="stat-productivity-score">0%</h3>
+                    <small class="text-muted">Skor Harian</small>
+                </div>
+            </div>
+        </div>
+
+        <div class="row g-4">
+            <!-- Left Column: Pomodoro & Habits -->
+            <div class="col-lg-7">
+                <!-- Pomodoro Timer Card -->
+                <div class="glass-card p-4 mb-4 text-center position-relative overflow-hidden">
+                    <h2 class="h5 fw-bold mb-3 d-flex align-items-center justify-content-center gap-2">
+                        <i class="fa-solid fa-brain text-accent"></i> Pomodoro Focus Timer
+                    </h2>
+
+                    <!-- Mode Selector Pills -->
+                    <div class="nav nav-pills justify-content-center gap-2 mb-4" id="pomo-modes">
+                        <button class="nav-link active rounded-pill px-3 py-1 fs-7" onclick="setPomodoroMode('work')">Focus (25m)</button>
+                        <button class="nav-link rounded-pill px-3 py-1 fs-7" onclick="setPomodoroMode('shortBreak')">Short Break (5m)</button>
+                        <button class="nav-link rounded-pill px-3 py-1 fs-7" onclick="setPomodoroMode('longBreak')">Long Break (15m)</button>
+                    </div>
+
+                    <!-- Timer Circular Visual Display -->
+                    <div class="timer-display-container my-3 mx-auto">
+                        <svg class="timer-svg" viewBox="0 0 200 200">
+                            <circle class="timer-circle-bg" cx="100" cy="100" r="88" />
+                            <circle class="timer-circle-progress" id="timer-progress" cx="100" cy="100" r="88" />
+                        </svg>
+                        <div class="timer-text">
+                            <div class="display-3 fw-bold tracking-tight" id="timer-time">25:00</div>
+                            <span class="badge bg-primary text-white rounded-pill px-3 mt-1 fw-medium" id="timer-status-badge">Sesi Fokus</span>
+                        </div>
+                    </div>
+
+                    <!-- Timer Controls -->
+                    <div class="d-flex justify-content-center gap-3 mt-4">
+                        <button class="btn btn-gradient btn-lg rounded-circle icon-btn" id="btn-timer-toggle" onclick="toggleTimer()">
+                            <i class="fa-solid fa-play"></i>
+                        </button>
+                        <button class="btn btn-glass btn-lg rounded-circle icon-btn" onclick="resetTimer()">
+                            <i class="fa-solid fa-rotate-left"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Habit Tracker Card -->
+                <div class="glass-card p-4">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h2 class="h5 fw-bold mb-0 d-flex align-items-center gap-2">
+                            <i class="fa-solid fa-seedling text-success"></i> Habit Tracker Harian
+                        </h2>
+                        <button class="btn btn-accent btn-sm rounded-pill" data-bs-toggle="modal" data-bs-target="#addHabitModal">
+                            <i class="fa-solid fa-plus me-1"></i> Habit Baru
+                        </button>
+                    </div>
+
+                    <!-- Habit List -->
+                    <div id="habit-list-container" class="d-flex flex-column gap-2 mb-4">
+                        <!-- Habits will be rendered dynamically -->
+                    </div>
+
+                    <!-- Weekly Matrix View -->
+                    <h3 class="h6 fw-bold mb-2 text-muted">Weekly Consistency Overview</h3>
+                    <div class="table-responsive">
+                        <table class="table table-borderless text-center align-middle weekly-matrix-table">
+                            <thead>
+                                <tr id="matrix-header-row" class="text-muted small">
+                                    <!-- Days header rendered via JS -->
+                                </tr>
+                            </thead>
+                            <tbody id="matrix-body-rows">
+                                <!-- Habit rows rendered via JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column: Task Planner & Analytics -->
+            <div class="col-lg-5">
+                <!-- Task Planner Card -->
+                <div class="glass-card p-4 mb-4">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h2 class="h5 fw-bold mb-0 d-flex align-items-center gap-2">
+                            <i class="fa-solid fa-list-check text-warning"></i> Task Planner
+                        </h2>
+                        <button class="btn btn-warning btn-sm rounded-pill text-dark fw-bold" data-bs-toggle="modal" data-bs-target="#addTaskModal">
+                            <i class="fa-solid fa-plus me-1"></i> Tugas Baru
+                        </button>
+                    </div>
+
+                    <!-- Task Category Filters -->
+                    <div class="d-flex gap-1 mb-3 overflow-auto pb-1" id="task-filters">
+                        <button class="btn btn-filter active btn-sm rounded-pill px-3" onclick="filterTasks('all')">Semua</button>
+                        <button class="btn btn-filter btn-sm rounded-pill px-3" onclick="filterTasks('work')">Work</button>
+                        <button class="btn btn-filter btn-sm rounded-pill px-3" onclick="filterTasks('personal')">Personal</button>
+                        <button class="btn btn-filter btn-sm rounded-pill px-3" onclick="filterTasks('health')">Health</button>
+                    </div>
+
+                    <!-- Task Items List -->
+                    <div id="task-list-container" class="d-flex flex-column gap-2" style="max-height: 380px; overflow-y: auto;">
+                        <!-- Tasks rendered dynamically -->
+                    </div>
+                </div>
+
+                <!-- Visual Analytics Card -->
+                <div class="glass-card p-4">
+                    <h2 class="h5 fw-bold mb-3 d-flex align-items-center gap-2">
+                        <i class="fa-solid fa-chart-pie text-info"></i> Analytics Productivity
+                    </h2>
+                    
+                    <div class="row g-3 align-items-center">
+                        <div class="col-6">
+                            <div class="chart-wrapper position-relative">
+                                <canvas id="habitDoughnutChart"></canvas>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="chart-wrapper">
+                                <canvas id="weeklyBarChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: Add Habit -->
+    <div class="modal fade" id="addHabitModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content glass-modal">
+                <div class="modal-header border-0">
+                    <h5 class="modal-title fw-bold"><i class="fa-solid fa-seedling text-success me-2"></i>Tambah Habit Baru</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="form-add-habit">
+                        <div class="mb-3">
+                            <label class="form-label text-muted small">Nama Kebiasaan</label>
+                            <input type="text" id="input-habit-title" class="form-control glass-input" placeholder="Contoh: Olahraga 30 Menit" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label text-muted small">Target Harian / Ikon</label>
+                            <select id="input-habit-icon" class="form-select glass-input">
+                                <option value="fa-dumbbell">🏋️ Olahraga / Fitness</option>
+                                <option value="fa-book-open">📚 Membaca Buku</option>
+                                <option value="fa-glass-water">💧 Minum Air Putih</option>
+                                <option value="fa-code">💻 Coding / Belajar</option>
+                                <option value="fa-person-walking">🏃 Jalan Pagi / Lari</option>
+                                <option value="fa-bed">😴 Tidur Tepat Waktu</option>
+                            </select>
+                        </div>
+                        <div class="d-flex justify-content-end gap-2 mt-4">
+                            <button type="button" class="btn btn-glass" data-bs-dismiss="modal">Batal</button>
+                            <button type="submit" class="btn btn-accent rounded-pill px-4">Simpan Habit</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: Add Task -->
+    <div class="modal fade" id="addTaskModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content glass-modal">
+                <div class="modal-header border-0">
+                    <h5 class="modal-title fw-bold"><i class="fa-solid fa-list-check text-warning me-2"></i>Tambah Tugas Baru</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="form-add-task">
+                        <div class="mb-3">
+                            <label class="form-label text-muted small">Deskripsi Tugas</label>
+                            <input type="text" id="input-task-title" class="form-control glass-input" placeholder="Contoh: Selesaikan laporan mingguan" required>
+                        </div>
+                        <div class="row g-2 mb-3">
+                            <div class="col-6">
+                                <label class="form-label text-muted small">Kategori</label>
+                                <select id="input-task-category" class="form-select glass-input">
+                                    <option value="work">💼 Work</option>
+                                    <option value="personal">🏠 Personal</option>
+                                    <option value="health">🥗 Health</option>
+                                </select>
+                            </div>
+                            <div class="col-6">
+                                <label class="form-label text-muted small">Prioritas</label>
+                                <select id="input-task-priority" class="form-select glass-input">
+                                    <option value="high">🔴 Tinggi</option>
+                                    <option value="medium" selected>🟡 Sedang</option>
+                                    <option value="low">🟢 Rendah</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="d-flex justify-content-end gap-2 mt-4">
+                            <button type="button" class="btn btn-glass" data-bs-dismiss="modal">Batal</button>
+                            <button type="submit" class="btn btn-warning text-dark rounded-pill px-4 fw-bold">Tambah Tugas</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap 5 Bundle JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Chart.js Library -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- SweetAlert2 Library -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <!-- Custom Application JS -->
+    <script src="app.js"></script>
+</body>
+</html>
